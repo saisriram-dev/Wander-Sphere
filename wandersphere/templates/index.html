@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderPeak – Your Adventure Awaits</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════ GLOBAL ANIMATION LAYER ═══════════ -->
+<div id="anim-layer" aria-hidden="true">
+  <!-- Plane animation -->
+  <div id="anim-plane">✈️</div>
+  <!-- Footprints -->
+  <div id="anim-footprints"></div>
+  <!-- Compass -->
+  <div id="anim-compass">🧭</div>
+  <!-- Camera flash -->
+  <div id="anim-flash"></div>
+  <!-- Page wipe -->
+  <div id="page-wipe"></div>
+  <!-- Particles container -->
+  <div id="anim-particles"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 1 – LANDING
+═══════════════════════════════════════════════ -->
+<div id="pg-landing" class="wp-page active">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1501554728187-ce583db33af7?w=1920&q=90')"></div>
+  <div class="sun-overlay"></div>
+  <div class="sun-rays"></div>
+
+  <div class="landing-content">
+    <div class="site-badge">✦ Your Adventure Companion ✦</div>
+    <h1 class="site-name">Wander<span>Peak</span></h1>
+    <p class="tagline">Where every trail tells a story &amp; every summit is a beginning</p>
+    <div class="welcome-card">
+      <h2>Welcome, Explorer 🏔️</h2>
+      <p>WanderPeak is your all-in-one travel companion. Find real GPS routes between any two places, chronicle your expeditions, plan epic adventures, and relive your fondest memories — all in one vibrant space designed for those who live to wander.</p>
+    </div>
+    <button class="btn-letsgo" onclick="navigateTo('pg-hub')">Let's Go &nbsp;🚀</button>
+  </div>
+  <div class="scroll-hint">▼</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 2 – FEATURE HUB
+═══════════════════════════════════════════════ -->
+<div id="pg-hub" class="wp-page">
+  <div class="features-bg" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80')"></div>
+  <div class="features-bg-overlay"></div>
+
+  <div class="hub-content">
+    <div class="hub-header">
+      <button class="nav-back" onclick="navigateTo('pg-landing')">← Home</button>
+      <h1>Your <span>Adventure Hub</span></h1>
+      <p>Choose your next move</p>
+    </div>
+
+    <div class="flashcards-grid">
+
+      <div class="flashcard fc-route"
+           style="--cbg:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=85')"
+           onclick="triggerCardAnim('route')">
+        <div class="fc-photo"></div>
+        <div class="fc-grad"></div>
+        <div class="fc-inner">
+          <div class="fc-icon">🗺️</div>
+          <div class="fc-title">Shortest Route</div>
+          <p class="fc-desc">Real GPS-accurate routes between any two places on Earth.</p>
+          <span class="fc-cta" style="--cc:#4ECDC4">Navigate →</span>
+        </div>
+      </div>
+
+      <div class="flashcard fc-history"
+           style="--cbg:url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=85')"
+           onclick="triggerCardAnim('history')">
+        <div class="fc-photo"></div>
+        <div class="fc-grad"></div>
+        <div class="fc-inner">
+          <div class="fc-icon">📜</div>
+          <div class="fc-title">Travel History</div>
+          <p class="fc-desc">Chronicle every journey and build your personal atlas.</p>
+          <span class="fc-cta" style="--cc:#FFAA33">Record →</span>
+        </div>
+      </div>
+
+      <div class="flashcard fc-plan"
+           style="--cbg:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=85')"
+           onclick="triggerCardAnim('plan')">
+        <div class="fc-photo"></div>
+        <div class="fc-grad"></div>
+        <div class="fc-inner">
+          <div class="fc-icon">🧭</div>
+          <div class="fc-title">Plan Trips</div>
+          <p class="fc-desc">Dream it, plan it, live it. Build detailed itineraries.</p>
+          <span class="fc-cta" style="--cc:#56CF8A">Plan →</span>
+        </div>
+      </div>
+
+      <div class="flashcard fc-memories"
+           style="--cbg:url('https://images.unsplash.com/photo-1682685797977-f2294b08acbf?w=800&q=85')"
+           onclick="triggerCardAnim('memories')">
+        <div class="fc-photo"></div>
+        <div class="fc-grad"></div>
+        <div class="fc-inner">
+          <div class="fc-icon">📸</div>
+          <div class="fc-title">My Memories</div>
+          <p class="fc-desc">Upload photos &amp; videos. Relive magic moments forever.</p>
+          <span class="fc-cta" style="--cc:#C77DFF">Capture →</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 3 – ROUTE FINDER
+═══════════════════════════════════════════════ -->
+<div id="pg-route" class="wp-page">
+  <div class="features-bg" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80')"></div>
+  <div class="features-bg-overlay" style="background:linear-gradient(135deg,rgba(5,40,50,.85),rgba(0,15,20,.95))"></div>
+
+  <div class="inner-page-wrap">
+    <div class="inner-header">
+      <button class="nav-back" onclick="navigateTo('pg-hub')">← Back</button>
+      <h1 class="inner-title" style="color:#4ECDC4">🗺️ Find Shortest Route</h1>
+    </div>
+    <p class="inner-sub">Powered by OpenStreetMap Nominatim + OSRM real-road routing</p>
+
+    <div class="route-card">
+      <div class="route-inputs">
+        <div class="ri-group">
+          <label>FROM</label>
+          <input id="from-loc" type="text" placeholder="e.g. Coimbatore, Tamil Nadu" />
+        </div>
+        <div class="ri-arrow">⇒</div>
+        <div class="ri-group">
+          <label>TO</label>
+          <input id="to-loc" type="text" placeholder="e.g. Ooty, Tamil Nadu" />
+        </div>
+      </div>
+      <button id="btn-find" class="btn-action teal" onclick="findRoute()">⚡ Find Real Route</button>
+
+      <div id="route-spinner" class="spinner-row" style="display:none">
+        <div class="spinner"></div><span>Calculating real road route…</span>
+      </div>
+      <div id="route-error" class="error-box" style="display:none"></div>
+
+      <!-- Mode tabs -->
+      <div id="route-result" style="display:none">
+        <div class="route-meta-box" id="route-meta"></div>
+
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="tab-steps" onclick="switchMode('steps')">📋 Step-by-Step</button>
+          <button class="mode-tab" id="tab-map"   onclick="switchMode('map')">🗺️ Interactive Map</button>
+        </div>
+
+        <!-- Step-by-step view -->
+        <div id="view-steps">
+          <ol class="route-steps" id="route-steps-list"></ol>
+          <div class="route-total" id="route-total"></div>
+        </div>
+
+        <!-- Map view -->
+        <div id="view-map" style="display:none">
+          <div id="leaflet-map"></div>
+          <div class="map-legend">
+            <span class="leg-item"><span class="leg-dot green"></span> Start</span>
+            <span class="leg-item"><span class="leg-dot red"></span> End</span>
+            <span class="leg-item"><span class="leg-line"></span> Route</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 4 – TRAVEL HISTORY
+═══════════════════════════════════════════════ -->
+<div id="pg-history" class="wp-page">
+  <div class="features-bg" style="background-image:url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=80')"></div>
+  <div class="features-bg-overlay" style="background:linear-gradient(135deg,rgba(45,25,0,.88),rgba(20,10,0,.95))"></div>
+
+  <div class="inner-page-wrap">
+    <div class="inner-header">
+      <button class="nav-back" onclick="navigateTo('pg-hub')">← Back</button>
+      <h1 class="inner-title" style="color:#FFAA33">📜 Travel History</h1>
+    </div>
+    <p class="inner-sub">Record every trip — stored permanently in your local database</p>
+
+    <div class="form-card" style="--fc-color:rgba(255,160,60,.25);--fc-border:rgba(255,160,60,.3)">
+      <div class="trip-form-grid">
+        <div class="form-group">
+          <label>Destination</label>
+          <input id="th-dest" type="text" placeholder="Where did you go?" />
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input id="th-date" type="date" />
+        </div>
+        <div class="form-group fg-wide">
+          <label>Notes</label>
+          <input id="th-notes" type="text" placeholder="Short note about the trip…" />
+        </div>
+        <button class="btn-action amber" onclick="addTrip()">+ Add Trip</button>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline-list">
+      <div class="empty-state"><div class="es-icon">🌍</div><p>No trips recorded yet.</p></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 5 – TRIP PLANNER
+═══════════════════════════════════════════════ -->
+<div id="pg-plan" class="wp-page">
+  <div class="features-bg" style="background-image:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80')"></div>
+  <div class="features-bg-overlay" style="background:linear-gradient(135deg,rgba(5,35,18,.88),rgba(2,15,8,.95))"></div>
+
+  <div class="inner-page-wrap">
+    <div class="inner-header">
+      <button class="nav-back" onclick="navigateTo('pg-hub')">← Back</button>
+      <h1 class="inner-title" style="color:#56CF8A">🧭 Plan a Trip</h1>
+    </div>
+    <p class="inner-sub">Build detailed itineraries and save them to your database</p>
+
+    <div class="form-card" style="--fc-color:rgba(86,207,138,.15);--fc-border:rgba(86,207,138,.3)">
+      <div class="plan-form-grid">
+        <div class="form-group">
+          <label>Trip Name</label>
+          <input id="pl-name" type="text" placeholder="Name your adventure…" />
+        </div>
+        <div class="form-group">
+          <label>Destination</label>
+          <input id="pl-dest" type="text" placeholder="Where to?" />
+        </div>
+        <div class="form-group">
+          <label>Start Date</label>
+          <input id="pl-start" type="date" />
+        </div>
+        <div class="form-group">
+          <label>End Date</label>
+          <input id="pl-end" type="date" />
+        </div>
+        <div class="form-group">
+          <label>Travel Mode</label>
+          <select id="pl-mode">
+            <option>🚶 Hiking</option>
+            <option>🚗 Road Trip</option>
+            <option>✈️ Flying</option>
+            <option>🚂 Train</option>
+            <option>⛵ Cruise</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Budget (₹)</label>
+          <input id="pl-budget" type="number" placeholder="Estimated budget…" />
+        </div>
+        <div class="form-group fg-full">
+          <label>Notes / Itinerary</label>
+          <textarea id="pl-notes" rows="3" placeholder="Activities, accommodation, must-dos…"></textarea>
+        </div>
+        <div class="fg-full">
+          <button class="btn-action green" onclick="addPlan()">🌿 Save to Itinerary</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="itin-list" id="itin-list">
+      <div class="empty-state"><div class="es-icon">🧭</div><p>No trips planned yet.</p></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 6 – MEMORIES
+═══════════════════════════════════════════════ -->
+<div id="pg-memories" class="wp-page">
+  <div class="features-bg" style="background-image:url('https://images.unsplash.com/photo-1682685797977-f2294b08acbf?w=1920&q=80')"></div>
+  <div class="features-bg-overlay" style="background:linear-gradient(135deg,rgba(30,5,45,.88),rgba(10,0,18,.95))"></div>
+
+  <div class="inner-page-wrap">
+    <div class="inner-header">
+      <button class="nav-back" onclick="navigateTo('pg-hub')">← Back</button>
+      <h1 class="inner-title" style="color:#C77DFF">📸 My Memories</h1>
+    </div>
+    <p class="inner-sub">Upload photos &amp; videos — stored with auto date &amp; location</p>
+
+    <div class="mem-top-row">
+      <div class="mem-drop" id="mem-drop">
+        <input type="file" id="mem-input" accept="image/*,video/*" multiple />
+        <div class="up-icon">📁</div>
+        <h3>Drop photos &amp; videos here</h3>
+        <p>or click to browse</p>
+      </div>
+      <div class="mem-loc-box">
+        <label>Location Tag</label>
+        <input id="mem-location" type="text" placeholder="e.g. Ooty, Tamil Nadu" />
+        <p class="mem-hint">Leave blank for random location</p>
+      </div>
+    </div>
+
+    <div class="mem-progress-row" id="mem-progress" style="display:none">
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+      <span id="prog-text">Uploading…</span>
+    </div>
+
+    <div class="memories-grid" id="memories-grid">
+      <div class="empty-state" id="mem-empty" style="grid-column:1/-1">
+        <div class="es-icon">🖼️</div><p>No memories yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════ LIGHTBOX ═══════════ -->
+<div id="lightbox" class="lightbox">
+  <div class="lb-backdrop" onclick="closeLightbox()"></div>
+  <div class="lb-box">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <div id="lb-media"></div>
+    <div class="lb-info">
+      <div id="lb-date" class="lb-date"></div>
+      <div id="lb-loc"  class="lb-loc"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
